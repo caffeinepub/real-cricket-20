@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bricolage Grotesque - Display font */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Outfit - Body font */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Cricket Night Stadium Theme */
+    --background: 0.1 0.01 240;
+    --foreground: 0.95 0.02 90;
+    --card: 0.14 0.015 240;
+    --card-foreground: 0.95 0.02 90;
+    --popover: 0.14 0.015 240;
+    --popover-foreground: 0.95 0.02 90;
+
+    /* Primary: Emerald Green (Cricket Pitch) */
+    --primary: 0.72 0.2 145;
+    --primary-foreground: 0.08 0.01 240;
+
+    /* Secondary: Gold (Highlights, Scores) */
+    --secondary: 0.82 0.16 85;
+    --secondary-foreground: 0.08 0.01 240;
+
+    --muted: 0.2 0.015 240;
+    --muted-foreground: 0.55 0.02 240;
+
+    /* Accent: Bright Gold */
+    --accent: 0.85 0.18 90;
+    --accent-foreground: 0.08 0.01 240;
+
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.02 240;
+    --input: 0.22 0.02 240;
+    --ring: 0.72 0.2 145;
+
+    --chart-1: 0.72 0.2 145;
+    --chart-2: 0.82 0.16 85;
+    --chart-3: 0.65 0.18 30;
+    --chart-4: 0.6 0.2 220;
+    --chart-5: 0.7 0.16 320;
+
+    --sidebar: 0.12 0.015 240;
+    --sidebar-foreground: 0.95 0.02 90;
+    --sidebar-primary: 0.72 0.2 145;
+    --sidebar-primary-foreground: 0.08 0.01 240;
+    --sidebar-accent: 0.82 0.16 85;
+    --sidebar-accent-foreground: 0.08 0.01 240;
+    --sidebar-border: 0.25 0.02 240;
+    --sidebar-ring: 0.72 0.2 145;
+
+    /* Custom game tokens */
+    --pitch-green: 0.72 0.2 145;
+    --gold: 0.82 0.16 85;
+    --stadium-dark: 0.08 0.015 240;
+    --floodlight: 0.95 0.02 60;
+    --glass-bg: 0.14 0.015 240 / 0.75;
+    --glass-border: 0.72 0.2 145 / 0.3;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    color-scheme: dark;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: oklch(var(--glass-bg));
+    border: 1px solid oklch(var(--glass-border));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .gold-text {
+    color: oklch(var(--gold));
+  }
+
+  .pitch-glow {
+    text-shadow: 0 0 20px oklch(0.72 0.2 145 / 0.8), 0 0 40px oklch(0.72 0.2 145 / 0.4);
+  }
+
+  .stadium-gradient {
+    background: radial-gradient(
+      ellipse at center,
+      oklch(0.18 0.03 240) 0%,
+      oklch(0.1 0.015 240) 40%,
+      oklch(0.06 0.01 240) 100%
+    );
+  }
+
+  .btn-primary-game {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.2 145) 0%,
+      oklch(0.55 0.18 145) 100%
+    );
+    border: 1px solid oklch(0.72 0.2 145 / 0.6);
+    box-shadow:
+      0 0 20px oklch(0.72 0.2 145 / 0.3),
+      inset 0 1px 0 oklch(0.85 0.15 145 / 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary-game:hover {
+    box-shadow:
+      0 0 30px oklch(0.72 0.2 145 / 0.5),
+      0 0 60px oklch(0.72 0.2 145 / 0.2),
+      inset 0 1px 0 oklch(0.85 0.15 145 / 0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold-game {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.18 85) 0%,
+      oklch(0.65 0.16 85) 100%
+    );
+    border: 1px solid oklch(0.82 0.16 85 / 0.6);
+    box-shadow:
+      0 0 20px oklch(0.82 0.16 85 / 0.3),
+      inset 0 1px 0 oklch(0.9 0.12 90 / 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .btn-gold-game:hover {
+    box-shadow:
+      0 0 30px oklch(0.82 0.16 85 / 0.5),
+      0 0 60px oklch(0.82 0.16 85 / 0.2);
+    transform: translateY(-1px);
+  }
+
+  .score-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: oklch(0.82 0.16 85);
+    text-shadow: 0 0 20px oklch(0.82 0.16 85 / 0.5);
+  }
+
+  .timing-bar-track {
+    background: linear-gradient(
+      90deg,
+      oklch(0.65 0.22 27) 0% 20%,
+      oklch(0.75 0.18 85) 20% 45%,
+      oklch(0.72 0.2 145) 45% 60%,
+      oklch(0.75 0.18 85) 60% 80%,
+      oklch(0.65 0.22 27) 80% 100%
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
